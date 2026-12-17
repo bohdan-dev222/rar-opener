@@ -5,10 +5,10 @@
 Open `.rar` files on a Mac the same way you open `.zip`: double-click, and a folder appears next to the archive.
 
 ```sh
-brew install bohdan-dev222/tap/rar-opener
+brew install bohdan-dev222/tap/rar-opener && rar-opener register
 ```
 
-That is all. Homebrew downloads a ready-made package and tells Finder about the app. On macOS 14 and older it builds the app from source instead, which needs up-to-date Xcode Command Line Tools.
+That is all. `rar-opener register` tells Finder about the app and is needed only once, not after upgrades. On macOS 14 and older Homebrew builds the app from source, which needs up-to-date Xcode Command Line Tools.
 
 ## What it does
 
@@ -25,9 +25,15 @@ English, Russian and Ukrainian. macOS 12 or later, Apple silicon and Intel.
 
 ## If double-click opens another app
 
-Run `open "$(brew --prefix rar-opener)/RarOpener.app"` and it will offer to become the default app for `.rar`.
+Run `open "$(brew --prefix)/var/rar-opener/RarOpener.app"` and it will offer to become the default app for `.rar`.
 
 The first time you unpack something in Downloads, Desktop or Documents, macOS asks whether RarOpener may access that folder.
+
+## Uninstall
+
+```sh
+brew uninstall rar-opener && rm -rf "$(brew --prefix)/var/rar-opener"
+```
 
 ## Command line
 
