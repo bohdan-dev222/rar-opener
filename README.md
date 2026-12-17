@@ -8,7 +8,7 @@ Open `.rar` files on a Mac the same way you open `.zip`: double-click, and a fol
 brew install bohdan-dev222/tap/rar-opener
 ```
 
-That is all. Homebrew builds the app on your Mac (this needs the Xcode Command Line Tools, which Homebrew installs anyway) and tells Finder about it.
+That is all. Homebrew downloads a ready-made package and tells Finder about the app. On macOS 14 and older it builds the app from source instead, which needs up-to-date Xcode Command Line Tools.
 
 ## What it does
 
